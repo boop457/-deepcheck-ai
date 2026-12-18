@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepCheck | 딥페이크 판독</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="top"><div class="logo">DC<span>.</span></div><span class="top-label">AI IMAGE ANALYSIS</span></header>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> AI 기반 이미지 분석 시스템</div>
+      <h1>진짜와 가짜,<br><span>AI로 확인하다.</span></h1>
+      <p class="intro">이미지를 업로드하면 딥러닝 모델이 이미지의 특징을 분석해<br class="desktop"> 실제 이미지와 딥페이크일 가능성을 판독합니다.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><p class="step">STEP 01</p><h2>이미지 업로드</h2></div><span class="format">JPG · PNG · WEBP / 최대 8MB</span></div>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp">
+        <div class="upload-icon">↑</div><strong>이미지를 여기에 놓거나 클릭해서 선택하세요</strong>
+        <span>분석할 이미지 파일을 업로드해 주세요.</span><img id="preview" alt="업로드 이미지 미리보기">
+      </label>
+      <div class="file-row" id="fileRow" hidden><span id="fileName"></span><button class="remove" id="removeBtn" type="button">삭제</button></div>
+      <button id="analyzeBtn" class="analyze" disabled>AI 판독 시작 <span>→</span></button>
+      <p class="privacy">업로드한 이미지는 분석 요청 처리에만 사용되며 서버에 별도로 저장하지 않습니다.</p>
+    </section>
+    <section class="result panel" id="result" hidden>
+      <div class="panel-heading"><div><p class="step">STEP 02</p><h2>분석 결과</h2></div><span class="live">ANALYSIS COMPLETE</span></div>
+      <div class="verdict" id="verdict"></div><p class="explanation" id="explanation"></p>
+      <div class="score">
+        <div class="score-head"><span>딥페이크 가능성</span><strong id="fakeValue">0%</strong></div><div class="track"><div id="fakeBar" class="bar fake"></div></div>
+        <div class="score-head second"><span>실제 이미지 가능성</span><strong id="realValue">0%</strong></div><div class="track"><div id="realBar" class="bar real"></div></div>
+      </div>
+      <p class="disclaimer">주의: 이 결과는 AI 모델의 추정치이며 진위 여부를 확정하는 증거가 아닙니다. 최신 생성 기술, 이미지 편집, 압축 등에 따라 오판할 수 있으므로 중요한 판단에는 다른 검증 방법을 함께 사용하세요.</p>
+    </section>
+    <footer>DEEPCHECK <span>·</span> EDUCATIONAL PROJECT</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
